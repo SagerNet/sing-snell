@@ -187,6 +187,10 @@ type httpObfsClientConn struct {
 	requestSent bool
 }
 
+func (c *httpObfsClientConn) Upstream() any {
+	return c.Conn
+}
+
 func (c *httpObfsClientConn) Read(p []byte) (int, error) {
 	return c.head.Read(p)
 }
@@ -226,6 +230,10 @@ type httpObfsServerConn struct {
 	responseSent bool
 }
 
+func (c *httpObfsServerConn) Upstream() any {
+	return c.Conn
+}
+
 func (c *httpObfsServerConn) Read(p []byte) (int, error) {
 	return c.head.Read(p)
 }
@@ -254,6 +262,10 @@ type tlsObfsRecords struct {
 	readAccess    sync.Mutex
 	writeAccess   sync.Mutex
 	readRemaining int
+}
+
+func (r *tlsObfsRecords) Upstream() any {
+	return r.Conn
 }
 
 func (r *tlsObfsRecords) appendRecords(out []byte, p []byte) []byte {
