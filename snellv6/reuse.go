@@ -1055,6 +1055,10 @@ func (c *serverReuseConn[U]) WriterMTU() int {
 	return maxPayload
 }
 
+func (c *serverReuseConn[U]) NeedAdditionalReadDeadline() bool {
+	return true
+}
+
 func (c *serverReuseConn[U]) Upstream() any {
 	return c.session.Conn
 }

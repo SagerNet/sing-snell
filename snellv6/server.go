@@ -450,6 +450,10 @@ func (c *serverConn) WriterMTU() int {
 	return maxPayload
 }
 
+func (c *serverConn) NeedAdditionalReadDeadline() bool {
+	return true
+}
+
 func (c *serverConn) Upstream() any {
 	return c.Conn
 }
